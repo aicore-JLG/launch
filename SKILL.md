@@ -26,6 +26,7 @@ Read `references/rules.md` before anything else. Those rules win over any later 
 | The rest of the message is about | Mode |
 |---|---|
 | a new app, planning, "before we build", a new large feature, or nothing else | Plan |
+| answers to the questions from the last Plan round | Plan (continue the loop) |
 | check, anything missing, is this ready to build | Check |
 | accepting the spec pack | Accept (below) |
 | build phase N, continue the build | Build |
@@ -50,7 +51,12 @@ The security-audit skill is installed when a folder with a `SKILL.md` whose `nam
 5. Unknowns are written as `NEEDS CLARIFICATION: <question>`. Choices you made for the user are written as `DEFAULTED: <choice> because <reason>` and copied to `spec/00-assumptions.md`.
 6. Human-only steps (accounts, domains, keys into the secret store, DNS) go into `spec/MANUAL-STEPS.md` as soon as they appear, each with how to confirm it.
 7. Do not write working files 34–38 or 19 yet. They are written in the build plan's launch-readiness phase.
-8. End the turn by running Check (the one allowed second mode in a turn). Then tell the user in plain words: files written, open `NEEDS CLARIFICATION` items, and `DEFAULTED` items worth a look.
+8. Run Check (the one allowed second mode in a turn).
+9. If Check has findings, do not hand over yet. Turn every finding and every `NEEDS CLARIFICATION` into the next round of questions: at most 8, most important first, each with lettered options and a recommended default, in plain words (not file names). Also list the `DEFAULTED` items worth a look. End the turn there.
+10. When the user answers, update the files, run Check again, and repeat step 9. The loop ends only when Check shows zero findings. Then tell the user the plan is complete, summarise it in a few plain lines, and ask them to accept the spec pack.
+11. If the user says "use your defaults" (for one question or for the rest), fill those items as `DEFAULTED` with a reason, copy them to `spec/00-assumptions.md`, and continue the loop. A blanket "use your defaults" does not cover facts only the user can own (rules.md rule 2: prices, plans, who owns a record, legal positions, targets); ask for those again, and default one only when the user says so for that item.
+
+A message that answers the latest round of questions continues Plan, even without "run launch".
 
 No application code, migrations, SQL, env files, CI files or package installs in Plan. AGENTS.md, conventions and definition of done may be written: they set up the agent, they are not the app.
 
