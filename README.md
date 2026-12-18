@@ -7,7 +7,7 @@ An Agent Skills (`SKILL.md`) skill that takes an app from idea to go-live with a
 - **Build** — one accepted phase at a time, proven against a Definition of Done and an owner acceptance script.
 - **Launch** — a go/no-go record from evidence, with 20 conditions that each block a launch.
 
-Default stack for complex apps: Rust back end (Axum, Tokio, sqlx, utoipa) and a TypeScript front end. See `references/rust-stack.md`.
+Default stack for complex apps: Rust everywhere — Axum back end and Leptos (WebAssembly) front end sharing one set of types, Postgres on Supabase or Neon, hosted on Vercel (Rust runtime, public beta). See `references/rust-stack.md`.
 
 Works alongside the `security-audit` skill: when it is installed, security decisions and the pre-launch audit are delegated to it.
 

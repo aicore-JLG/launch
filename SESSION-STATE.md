@@ -9,7 +9,7 @@
 
 ## Decisions
 
-- Default stack: Rust back end (Axum/Tokio/sqlx/utoipa) and TypeScript front end. ADR-001 can opt out for simple apps.
+- Default stack: Rust everywhere (owner 2026-12-18): Axum back end on Vercel's Rust runtime (public beta), Leptos front end built with Trunk to static files on Vercel, Postgres on Supabase or Neon, Doppler secrets. ADR-001 can opt out.
 - Tiers A/B/C size the pack. Tier C (and the live demo) uses 10 files.
 - Security decisions and the audit are delegated to the aicore-JLG/security-audit skill (name `vibe-coding-security-audit-skill`, confirmed from its SKILL.md). Its checkout mode is not used.
 - Ideas only (no text) taken from: Spec Kit, Kiro EARS, MarinJursic production-readiness (MIT), Mercari tiers, launchpad-skills / GSD manual steps, rust-intel and BeautifulRust. The Google SRE checklist and awesome-claude-code are CC BY-NC-ND: paraphrase only.

@@ -120,7 +120,7 @@ Reads evidence, writes only `spec/LAUNCH-RECORD.md`. Produces no new evidence: i
 - `references/rules.md` — hard rules
 - `references/tiers.md` — how big the pack must be
 - `references/file-catalogue.md` — every file, exact names, locked or working, drafting order
-- `references/rust-stack.md` — Rust + TypeScript defaults and gates
+- `references/rust-stack.md` — Rust-everywhere defaults, Vercel hosting and gates
 - `references/no-go.md` — launch blockers
 - `references/for-members.md` — guide for people; not loaded by the agent
 - `templates/` — skeletons
