@@ -55,7 +55,7 @@ Sources; field mapping; cleaning rules; dry run with counts that reconcile; cut-
 Endpoints with the role allowed; request and response shapes; error format and codes; paging; idempotency keys on anything that creates or charges; versioning. During Build the OpenAPI file generated from the code must match it.
 
 **10 Architecture & decisions** — `spec/10-architecture.md` ★ CORE, stack part from template, locked
-Diagram of the parts; repo layout; ADRs, each with options rejected and why: ADR-001 stack and resolved versions, ADR-002 auth, then database, hosting, rendering, background jobs, tenancy.
+Diagram of the parts; repo layout; ADRs, each with options rejected and why: ADR-001 stack (resolved versions go in the working file `spec/27-resolved.md` in phase 0), ADR-002 auth, then database, hosting, rendering, background jobs, tenancy.
 
 **11 Integrations register** — `spec/11-integrations.md` COND: any outside service, locked
 Per service: purpose; data sent; how it authenticates; secret name; limits and cost; behaviour when it is down; retries; webhook duplicate handling; owning account.
@@ -116,7 +116,7 @@ Unit; integration against a real database; contract tests against the API; end-t
 **29 Owner acceptance script** — `spec/29-acceptance.md` ★ CORE, locked; results in `spec/29-acceptance-results.md`, **working**
 Per phase, click-by-click steps in plain words and what should happen. The results file holds the owner's pass or fail per step, notes, and a PASSED line per phase that only the owner writes or confirms.
 
-**30 AGENTS.md** — `AGENTS.md` in the repo root, with `CLAUDE.md` containing `@AGENTS.md` ★ CORE, template, locked
+**30 AGENTS.md** — `AGENTS.md` in the repo root, with `CLAUDE.md` containing `@AGENTS.md` ★ CORE, template, locked except its Commands section
 Where the truth lives; commands; hard limits; when to stop; report format.
 
 **31 Session state** — `spec/SESSION-STATE.md` ★ CORE, template, **working**
@@ -139,4 +139,6 @@ Local, preview and production addresses; who owns each account (the owner holds 
 
 ## Always present (all working)
 
-`spec/00-tier.md`, `spec/00-index.md`, `spec/00-assumptions.md`, `spec/00-check.md`, `spec/MANUAL-STEPS.md`, `spec/ACCEPTED.md`, `spec/evidence/`.
+`spec/00-tier.md`, `spec/00-index.md`, `spec/00-assumptions.md`, `spec/00-check.md`, `spec/MANUAL-STEPS.md`, `spec/29-acceptance-results.md` (from `templates/ACCEPTANCE-RESULTS.md`), `spec/27-resolved.md`, `spec/ACCEPTED.md`, `spec/evidence/`.
+
+AGENTS.md is hashed without its Commands section.
