@@ -1,4 +1,4 @@
-# Tiers
+# Sizes
 
 Size the pack to the app. Ask these five questions in Plan step 1.
 
@@ -8,10 +8,13 @@ Size the pack to the app. Ask these five questions in Plan step 1.
 4. Would an hour of downtime cost you customers or money? (yes / no)
 5. Will more than about 1,000 people use it in the first year? (yes / no)
 
-| Tier | When | What the pack needs |
+| Size | When | Files |
 |---|---|---|
-| A — Business-critical | Any yes to 2 or 4 | Every CORE file, every CONDITIONAL file whose condition is true, the full launch record |
-| B — Standard | Yes to 1, 3 or 5, and no to 2 and 4 | Every CORE file; CONDITIONAL files whose condition is true; full launch record; the load test may be accepted as a risk in writing |
-| C — Internal tool or prototype | All no | The 10 files marked ★ in the catalogue (definition of done and conventions as sections of AGENTS.md); the launch record's no-go screen, with conditions 9–12 N/A |
+| Small | All five answers no (an internal tool or prototype) | The 10 files marked ★ in the catalogue. Definition of done and conventions are sections of AGENTS.md. |
+| Business | Any yes | Every CORE file, plus each CONDITIONAL file whose condition is true. |
 
-A tier can only go up during a project, never down, unless the user says so and the reason is written in `spec/00-tier.md`.
+**Strict launch** is on when question 2 or 4 is yes. It changes the launch checks, not the files: the load test is required and cannot be accepted as a risk. With strict launch off, a Business app may accept the load test as a risk in writing.
+
+At launch a Small app fills only the launch record's no-go screen, with conditions 9–12 N/A.
+
+The size and strict launch can only go up during a project, never down, unless the user says so and the reason is written in `spec/00-tier.md`.

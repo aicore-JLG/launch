@@ -2,7 +2,7 @@
 
 An Agent Skills (`SKILL.md`) skill that takes an app from idea to go-live with an AI coding agent doing the coding and a person making the decisions.
 
-- **Plan** — sizes the app, interviews the owner, and writes the spec pack (up to 35 files, 10 for a small app) in `spec/`. No code.
+- **Plan** — sizes the app, interviews the owner, and writes the spec pack (two sizes: Small, 10 files; Business, up to 35) in `spec/`. No code.
 - **Check** — finds gaps and contradictions across the pack.
 - **Build** — one accepted phase at a time, proven against a Definition of Done and an owner acceptance script.
 - **Launch** — a go/no-go record from evidence, with 20 conditions that each block a launch.

@@ -1,8 +1,8 @@
 # No-go conditions
 
-Any applicable condition that is TRUE means NO-GO, whatever else passes. Record each as TRUE, FALSE, NOT CHECKED, or N/A (only where the tier or a missing feature allows it, with the reason). NOT CHECKED counts as TRUE. No-go conditions can never be accepted as risks.
+Any applicable condition that is TRUE means NO-GO, whatever else passes. Record each as TRUE, FALSE, NOT CHECKED, or N/A (only where the size or a missing feature allows it, with the reason). NOT CHECKED counts as TRUE. No-go conditions can never be accepted as risks.
 
-At tier C, conditions 9–12 are N/A. Conditions 13–16 are N/A when the app has no such feature.
+For a Small app, conditions 9–12 are N/A. Conditions 13–16 are N/A when the app has no such feature.
 
 1. The spec pack was never accepted, or code was built against a spec file changed after acceptance without a new acceptance.
 2. A critical user journey from the owner acceptance script has not been walked through on the build being released.

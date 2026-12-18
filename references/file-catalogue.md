@@ -2,8 +2,8 @@
 
 Every file the spec pack can contain, with its exact name.
 
-- **CORE**: every tier A or B app needs it. **COND**: needed when the condition is true.
-- **★**: the 10 files a tier C app (or a one-session demo) needs.
+- **CORE**: every Business app needs it. **COND**: needed when the condition is true.
+- **★**: the 10 files a Small app (or a one-session demo) needs.
 - **Locked**: hashed in `spec/ACCEPTED.md`; changed only through a change request and re-acceptance.
 - **Working**: updated as the build goes; never part of acceptance.
 - **Template**: starts from a skeleton in `templates/`; the user does not need to read it line by line.
@@ -106,9 +106,9 @@ Public routes rendered on the server; titles, descriptions, share images; sitema
 **25 Build plan & risks** — `spec/25-build-plan.md` ★ CORE, locked
 Phase 0 setup (always first); feature phases, each ending in something the owner can see; the launch-readiness phase (always last, see SKILL.md); story IDs per phase; dependencies; a table linking each story to endpoint and test; owner approval per phase; **Risks** (33): risk, likelihood, impact, mitigation, owner, warning sign, including scope creep, vendor lock-in and agent drift.
 
-**26 Definition of Done** — `spec/26-definition-of-done.md` CORE, template, locked. Tier C: a section of AGENTS.md.
+**26 Definition of Done** — `spec/26-definition-of-done.md` CORE, template, locked. Small app: a section of AGENTS.md.
 
-**27 Engineering conventions** — `spec/27-conventions.md` CORE, template, locked. Tier C: a section of AGENTS.md.
+**27 Engineering conventions** — `spec/27-conventions.md` CORE, template, locked. Small app: a section of AGENTS.md.
 
 **28 Test plan** — `spec/28-test-plan.md` CORE, locked
 Unit; integration against a real database; contract tests against the API; end-to-end with Playwright; each acceptance criterion mapped to a test; every role refused what it must not do; test data; link to AI evals.
@@ -133,7 +133,7 @@ Local, preview and production addresses; who owns each account (the owner holds 
 
 **36 Backup & recovery** — `spec/36-backup.md` CORE: what is backed up; how often and how long; targets from 20; restore drill with evidence; owner.
 
-**37 Launch record** — `spec/LAUNCH-RECORD.md` CORE (tier C: no-go screen only). Written by Launch mode.
+**37 Launch record** — `spec/LAUNCH-RECORD.md` CORE (Small app: no-go screen only). Written by Launch mode.
 
 **38 Support & maintenance** — `spec/38-support.md` CORE: support channel and response times; bug sorting; update cadence; maintenance budget; code ownership and licence.
 
