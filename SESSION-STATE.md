@@ -2,7 +2,7 @@
 
 ## Now (2026-12-18)
 
-- Built the launch skill (Plan / Check / Accept / Build / Launch) for the AIC "build complex apps" session. Two local commits. No remote, not pushed, not installed in ~/.claude/skills.
+- Built the launch skill (Plan / Check / Accept / Build / Launch) for the AIC "build complex apps" session. Pushed to github.com/aicore-JLG/launch (PRIVATE) on 2026-12-18. Not installed in ~/.claude/skills.
 - Independent review: 12 defects in round 1, all fixed. Round 2 found 5 partly open items and 3 new defects, all fixed in c591579. Round 3 not run.
 - Plan now loops: question rounds continue until Check is clean, then it asks for acceptance (owner request 2026-12-18).
 - Not yet tried on a real app. The next step is a real dry run: plan a small tier C app with it.
@@ -21,5 +21,5 @@
 
 ## Open for the owner
 
-- Whether to publish as a GitHub repo under aicore-JLG (needs authorisation).
+- Whether to make the repo public (as security-audit is) so members can clone it.
 - Whether to build the slide deck for the session from for-members.md and the catalogue.
