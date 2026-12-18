@@ -19,7 +19,7 @@ You do not write the code. You decide what the app is, who it is for, who can se
 
 ## What you will be asked
 
-About five questions to size the app, then rounds of up to eight questions with suggested answers. Pick a letter or say "use your default". Anything you leave to the agent is listed in `spec/00-assumptions.md` so you can see what you did not choose.
+About five questions to size the app, then rounds of up to eight questions with suggested answers. Pick a letter or say "use your default". The agent keeps asking rounds until nothing is missing or contradictory, then asks you to accept the plan. Anything you leave to the agent is listed in `spec/00-assumptions.md` so you can see what you did not choose.
 
 ## What you approve
 
