@@ -4,7 +4,7 @@
 
 - App:
 - Version / commit:
-- Tier:
+- Size (Small / Business) and strict launch (on / off):
 - Date of this record:
 - Scope (stories included):
 
@@ -51,7 +51,7 @@ PASS, FAIL, BLOCKED or N/A, with evidence and date. Fill in the paths each contr
 | Access | Second-account test: cannot read or change other users' data | | | | |
 | Secrets | Prod separate from preview/dev; none in repo, bundle, logs | | | | |
 | Targets | Speed and uptime targets measured against 20 | | | | |
-| Load | Load test at expected peak (tier A) | | | | |
+| Load | Load test at expected peak (required with strict launch) | | | | |
 | Backup | Restore drill done, time recorded | | | | |
 | Rollback | Rollback rehearsed | | | | |
 | Alerts | Test alert reached a named person | | | | |

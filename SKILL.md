@@ -44,8 +44,8 @@ The security-audit skill is installed when a folder with a `SKILL.md` whose `nam
 
 ## Plan
 
-1. Read `references/tiers.md` and ask the five tier questions. Write the answers and the tier to `spec/00-tier.md`.
-2. Read `references/file-catalogue.md`. List the files this app needs (the tier's set, plus each conditional file whose condition is true) in `spec/00-index.md`: number, exact file name, locked or working, status `todo`.
+1. Read `references/tiers.md` and ask the five size questions. Write the answers, the size (Small or Business) and whether strict launch is on to `spec/00-tier.md`.
+2. Read `references/file-catalogue.md`. List the files this app needs (the size's set, plus each conditional file whose condition is true) in `spec/00-index.md`: number, exact file name, locked or working, status `todo`.
 3. Interview before drafting. At most 8 questions per round, each with lettered options and a recommended default. Start with the Brief & PRD. Never ask what an earlier answer or the repo already answers.
 4. Draft the locked files in the catalogue's drafting order, using `templates/` where a skeleton exists. Draft the data model and security together. If the security-audit skill is installed, run its spec mode at this point and write `17-security-extras.md` beside it.
 5. Unknowns are written as `NEEDS CLARIFICATION: <question>`. Choices you made for the user are written as `DEFAULTED: <choice> because <reason>` and copied to `spec/00-assumptions.md`.
@@ -93,7 +93,7 @@ The pack is stale when any locked file's hash no longer matches `ACCEPTED.md`. A
 
 Only when the pack is accepted and not stale.
 
-1. Read `AGENTS.md`, `spec/SESSION-STATE.md`, the phase in `spec/25-build-plan.md`, `spec/26-definition-of-done.md` and `spec/27-conventions.md` (at tier C, their sections inside AGENTS.md).
+1. Read `AGENTS.md`, `spec/SESSION-STATE.md`, the phase in `spec/25-build-plan.md`, `spec/26-definition-of-done.md` and `spec/27-conventions.md` (for a Small app, their sections inside AGENTS.md).
 2. Phase 0 passes on its gate evidence alone. For any later phase, the previous feature phase must be PASSED in `spec/29-acceptance-results.md`. If the user's message says the previous phase passed, record PASSED with their words quoted. If neither, stop and say which steps they still need to try.
 3. Build only that phase. If it needs a change to a locked file, write a change request and stop.
 4. Prove it with the project's Definition of Done. Every gate command run and its result line kept in `spec/evidence/phase-N.md`. Browser checks are Playwright runs with saved screenshots or traces, with their paths. Anything not run is `NOT RUN`, never a pass.
@@ -102,7 +102,7 @@ Only when the pack is accepted and not stale.
 
 One phase per request.
 
-Phase 0 (setup) installs the toolchain and gate tools, the local database, the lint and deny configs, and CI running the same gates. Phase 0 also fills the working sections that only exist once the stack is installed: resolved versions in `spec/27-resolved.md` and the Commands section of AGENTS.md. The launch-readiness phase writes 19, 34–36 and 38 and produces the launch evidence: restore drill, rollback rehearsal, test alert, load test (tier A), spend-cap test, second-account access test, legal pages live, security audit. At tier C it covers only the gates, the access test, spend caps, the security audit and manual steps. Both phases are in every build plan.
+Phase 0 (setup) installs the toolchain and gate tools, the local database, the lint and deny configs, and CI running the same gates. Phase 0 also fills the working sections that only exist once the stack is installed: resolved versions in `spec/27-resolved.md` and the Commands section of AGENTS.md. The launch-readiness phase writes 19, 34–36 and 38 and produces the launch evidence: restore drill, rollback rehearsal, test alert, load test (strict launch), spend-cap test, second-account access test, legal pages live, security audit. For a Small app it covers only the gates, the access test, spend caps, the security audit and manual steps. Both phases are in every build plan.
 
 ## Launch
 
@@ -110,7 +110,7 @@ Reads evidence, writes only `spec/LAUNCH-RECORD.md`. Produces no new evidence: i
 
 1. Read `references/no-go.md` and `templates/LAUNCH-RECORD.md`.
 2. Fill the record: release identity, scope, critical journeys, then each control as PASS, FAIL, BLOCKED or N/A with evidence path and date. Each control row names the paths it covers; evidence older than the last commit touching those paths is BLOCKED.
-3. Screen all 20 no-go conditions for this tier, copied word for word. TRUE or NOT CHECKED on any applicable condition makes the decision NO-GO. No-go conditions cannot be accepted as risks.
+3. Screen all 20 no-go conditions for this size, copied word for word. TRUE or NOT CHECKED on any applicable condition makes the decision NO-GO. No-go conditions cannot be accepted as risks.
 4. Control FAILs that are not also no-go conditions may be accepted as risks, each with a named owner and a review date.
 5. Decision line: GO, GO WITH ACCEPTED RISKS, or NO-GO with the blockers. Only the user signs. Leave the signature blank.
 6. Do not deploy, merge, push or change DNS. Those are the user's actions after they sign.
@@ -118,7 +118,7 @@ Reads evidence, writes only `spec/LAUNCH-RECORD.md`. Produces no new evidence: i
 ## Files
 
 - `references/rules.md` — hard rules
-- `references/tiers.md` — how big the pack must be
+- `references/tiers.md` — the two sizes (Small, Business) and strict launch
 - `references/file-catalogue.md` — every file, exact names, locked or working, drafting order
 - `references/rust-stack.md` — Rust-everywhere defaults, Vercel hosting and gates
 - `references/no-go.md` — launch blockers
