@@ -4,6 +4,6 @@ Copy `references/rust-stack.md` from the launch skill here and adjust it for thi
 
 ## Project-specific additions
 
-- Resolved versions (from Cargo.lock and the front-end lockfile):
+- Resolved versions: in `spec/27-resolved.md` (working, filled in phase 0).
 - Naming (from the glossary):
 - Anything else agreed:

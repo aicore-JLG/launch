@@ -42,26 +42,27 @@ Copied word for word from references/no-go.md. TRUE means a blocker. Answer TRUE
 
 ## Controls
 
-PASS, FAIL, BLOCKED or N/A, with evidence and date. Evidence older than the last change to that area is BLOCKED.
+PASS, FAIL, BLOCKED or N/A, with evidence and date. Fill in the paths each control covers; evidence older than the last commit touching those paths is BLOCKED.
 
-| Area | Control | Result | Evidence | Date |
-|---|---|---|---|---|
-| Gates | All Definition of Done commands on release commit | | | |
-| Security | Security audit report at spec/evidence/security-audit.md, no open critical/high | | | |
-| Access | Second-account test: cannot read or change other users' data | | | |
-| Secrets | Prod separate from preview/dev; none in repo, bundle, logs | | | |
-| Targets | Speed and uptime targets measured against 20 | | | |
-| Load | Load test at expected peak (tier A) | | | |
-| Backup | Restore drill done, time recorded | | | |
-| Rollback | Rollback rehearsed | | | |
-| Alerts | Test alert reached a named person | | | |
-| Spend | Hard caps in code for AI and paid features; spend alert tested | | | |
-| Payments | Webhook-only plan changes; test-mode purchase and refund | | | |
-| Email | SPF, DKIM, DMARC pass | | | |
-| Legal | Required pages live and reviewed | | | |
-| Accessibility | Automated check passes; keyboard walk-through done | | | |
-| Manual steps | Every MANUAL-STEPS line confirmed | | | |
-| Support | Responder named for first 48 hours; support channel live | | | |
+| Area | Control | Paths covered | Result | Evidence | Date |
+|---|---|---|---|---|---|
+| Gates | All Definition of Done commands on release commit | | | | |
+| Security | Security audit report at spec/evidence/security-audit.md, no open critical/high | | | | |
+| Access | Second-account test: cannot read or change other users' data | | | | |
+| Secrets | Prod separate from preview/dev; none in repo, bundle, logs | | | | |
+| Targets | Speed and uptime targets measured against 20 | | | | |
+| Load | Load test at expected peak (tier A) | | | | |
+| Backup | Restore drill done, time recorded | | | | |
+| Rollback | Rollback rehearsed | | | | |
+| Alerts | Test alert reached a named person | | | | |
+| Spend | Hard caps in code for AI and paid features; spend alert tested | | | | |
+| Payments | Webhook-only plan changes; test-mode purchase and refund | | | | |
+| Email | SPF, DKIM, DMARC pass | | | | |
+| Legal | Required pages live and reviewed | | | | |
+| Accessibility | Automated check passes; keyboard walk-through done | | | | |
+| Manual steps | Every MANUAL-STEPS line confirmed | | | | |
+| Support | Responder named for first 48 hours; support channel live | | | | |
+
 
 ## Accepted risks
 

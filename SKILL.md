@@ -39,7 +39,7 @@ The security-audit skill is installed when a folder with a `SKILL.md` whose `nam
 
 - Installed: security decisions live in `spec/DECISIONS.md`, written by that skill's spec mode. It uses the headings Users, Records, Roles, Sessions, Payments, Files, AI, Jobs, Secrets, Agent limits, Sensitive data, Defaulted. What it does not cover (permissions matrix, threat notes, rate limits) goes in `spec/17-security-extras.md`. Pre-launch, its audit is run with "Run a security audit. Do not change code." and the report is saved to `spec/evidence/security-audit.md`.
 - Do not use that skill's checkout mode in a launch project: it appends to `spec/DECISIONS.md`, which is locked here. This skill's Build replaces it.
-- Not installed: write `spec/17-security.md` from the catalogue. At Launch, no-go 5 is NOT CHECKED unless an equivalent audit report exists.
+- Not installed: write `spec/17-security.md` from the catalogue. At Launch, no-go 5 is NOT CHECKED unless `spec/evidence/security-audit.md` exists, written in the launch-readiness phase by walking every section of the catalogue's file 17 against the code, with a file and line for each finding.
 
 ## Plan
 
@@ -88,7 +88,7 @@ The pack is stale when any locked file's hash no longer matches `ACCEPTED.md`. A
 Only when the pack is accepted and not stale.
 
 1. Read `AGENTS.md`, `spec/SESSION-STATE.md`, the phase in `spec/25-build-plan.md`, `spec/26-definition-of-done.md` and `spec/27-conventions.md` (at tier C, their sections inside AGENTS.md).
-2. For phase 1 or later, the previous phase must be PASSED in `spec/29-acceptance-results.md`. If the user's message says the previous phase passed, record PASSED with their words quoted. If neither, stop and say which steps they still need to try.
+2. Phase 0 passes on its gate evidence alone. For any later phase, the previous feature phase must be PASSED in `spec/29-acceptance-results.md`. If the user's message says the previous phase passed, record PASSED with their words quoted. If neither, stop and say which steps they still need to try.
 3. Build only that phase. If it needs a change to a locked file, write a change request and stop.
 4. Prove it with the project's Definition of Done. Every gate command run and its result line kept in `spec/evidence/phase-N.md`. Browser checks are Playwright runs with saved screenshots or traces, with their paths. Anything not run is `NOT RUN`, never a pass.
 5. Update `spec/SESSION-STATE.md`: phase, what was done, evidence path, open items, next action.
@@ -96,14 +96,14 @@ Only when the pack is accepted and not stale.
 
 One phase per request.
 
-Phase 0 (setup) installs the toolchain and gate tools, the local database, the lint and deny configs, and CI running the same gates. The launch-readiness phase writes 19 and 34–38 and produces the launch evidence: restore drill, rollback rehearsal, test alert, load test (tier A), spend-cap test, second-account access test, legal pages live, security audit. Both phases are mandatory in every build plan.
+Phase 0 (setup) installs the toolchain and gate tools, the local database, the lint and deny configs, and CI running the same gates. Phase 0 also fills the working sections that only exist once the stack is installed: resolved versions in `spec/27-resolved.md` and the Commands section of AGENTS.md. The launch-readiness phase writes 19, 34–36 and 38 and produces the launch evidence: restore drill, rollback rehearsal, test alert, load test (tier A), spend-cap test, second-account access test, legal pages live, security audit. At tier C it covers only the gates, the access test, spend caps, the security audit and manual steps. Both phases are in every build plan.
 
 ## Launch
 
 Reads evidence, writes only `spec/LAUNCH-RECORD.md`. Produces no new evidence: if something is missing, it is missing.
 
 1. Read `references/no-go.md` and `templates/LAUNCH-RECORD.md`.
-2. Fill the record: release identity, scope, critical journeys, then each control as PASS, FAIL, BLOCKED or N/A with evidence path and date. Evidence older than the last commit touching that area is BLOCKED.
+2. Fill the record: release identity, scope, critical journeys, then each control as PASS, FAIL, BLOCKED or N/A with evidence path and date. Each control row names the paths it covers; evidence older than the last commit touching those paths is BLOCKED.
 3. Screen all 20 no-go conditions for this tier, copied word for word. TRUE or NOT CHECKED on any applicable condition makes the decision NO-GO. No-go conditions cannot be accepted as risks.
 4. Control FAILs that are not also no-go conditions may be accepted as risks, each with a named owner and a review date.
 5. Decision line: GO, GO WITH ACCEPTED RISKS, or NO-GO with the blockers. Only the user signs. Leave the signature blank.

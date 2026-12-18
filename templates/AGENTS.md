@@ -17,7 +17,7 @@
 
 If two files disagree, or the generated OpenAPI file disagrees with spec/09-api.md, stop and ask. Do not pick one.
 
-## Commands
+## Commands (working section, filled in phase 0; not part of the locked hash)
 
 <fill in: build, run, test, lint, typecheck, e2e, migrate (local only)>
 
